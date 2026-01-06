@@ -1,0 +1,13 @@
+---
+import UserLayout from "../layout/UserLayout.astro";
+import Home from "../components/Home";
+let x = 0;
+---
+
+
+<UserLayout active={0}>
+    <Home client:load/>
+    {
+        x == 0 ? "Hallo" : "Bye"
+    }
+</UserLayout>
