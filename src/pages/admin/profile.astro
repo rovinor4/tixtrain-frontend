@@ -1,0 +1,12 @@
+---
+import AdminLayout from "../../layout/AdminLayout.astro";
+import ProtectedRoute from "../../components/ProtectedRoute";
+import ProfilePage from "../../components/ProfilePage";
+import "../../styles/global.css";
+---
+
+<AdminLayout active={5}>
+  <ProtectedRoute requiredRole="admin" client:load>
+    <ProfilePage client:load />
+  </ProtectedRoute>
+</AdminLayout>

@@ -1,0 +1,14 @@
+---
+import AdminLayout from "../../layout/AdminLayout.astro";
+import AdminDashboard from "../../components/AdminDashboard.jsx";
+import ProtectedRoute from "../../components/ProtectedRoute.jsx";
+import Config from "../../components/Config.jsx";
+---
+
+<AdminLayout active={0}>
+  <Config client:load>
+    <ProtectedRoute client:load requiredRole="admin">
+      <AdminDashboard client:load />
+    </ProtectedRoute>
+  </Config>
+</AdminLayout>

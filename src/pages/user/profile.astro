@@ -1,0 +1,12 @@
+---
+import UserLayout from "../../layout/UserLayout.astro";
+import ProtectedRoute from "../../components/ProtectedRoute";
+import ProfilePage from "../../components/ProfilePage";
+import "../../styles/global.css";
+---
+
+<UserLayout active={2}>
+  <ProtectedRoute requiredRole="passenger" client:load>
+    <ProfilePage client:load />
+  </ProtectedRoute>
+</UserLayout>

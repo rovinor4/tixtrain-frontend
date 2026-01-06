@@ -1,0 +1,12 @@
+---
+import StafLayout from "../../layout/StafLayout.astro";
+import ProtectedRoute from "../../components/ProtectedRoute";
+import ProfilePage from "../../components/ProfilePage";
+import "../../styles/global.css";
+---
+
+<StafLayout active={3}>
+  <ProtectedRoute requiredRole="staff" client:load>
+    <ProfilePage client:load />
+  </ProtectedRoute>
+</StafLayout>

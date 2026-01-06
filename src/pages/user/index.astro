@@ -1,13 +1,29 @@
 ---
-import UserLayout from "../layout/UserLayout.astro";
-import Home from "../components/Home";
+import UserLayout from "../../layout/UserLayout.astro";
+import FilterTicket from "../../components/FilterTicket";
+import ProtectedRoute from "../../components/ProtectedRoute";
 let x = 0;
 ---
 
-
 <UserLayout active={0}>
-    <Home client:load/>
-    {
-        x == 0 ? "Hallo" : "Bye"
-    }
+  <ProtectedRoute requiredRole="passenger" client:load>
+    <div
+      class={"w-full h-[600px] relative overflow-hidden rounded-4xl flex justify-center items-end"}
+    >
+      <img
+        src={"/background.webp"}
+        class={"absolute top-0 left-0 w-full h-full object-cover"}
+      />
+      <div
+        class={"bg-linear-to-b from-black/40 to-primary w-full h-full absolute top-0 left-0 z-1"}
+      >
+      </div>
+      <div class={"relative z-2 w-full p-10 space-y-5"}>
+        <p class={"text-4xl font-semibold text-white"}>
+          Pemesanan Tiket Kereta Api
+        </p>
+        <FilterTicket client:visible />
+      </div>
+    </div>
+  </ProtectedRoute>
 </UserLayout>

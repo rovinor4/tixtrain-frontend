@@ -1,0 +1,21 @@
+---
+import StafLayout from "../../layout/StafLayout.astro";
+import TicketsTableStaf from "../../components/TicketsTableStaf.jsx";
+import ProtectedRoute from "../../components/ProtectedRoute.jsx";
+import Config from "../../components/Config.jsx";
+---
+
+<StafLayout active={2}>
+  <Config client:load>
+    <ProtectedRoute client:load requiredRole="staff">
+      <div class="mb-6">
+        <h1 class="text-2xl font-bold text-slate-800 mb-2">Daftar Tiket</h1>
+        <p class="text-slate-600">
+          Kelola dan lihat detail tiket. Anda dapat membatalkan tiket dengan
+          konfirmasi.
+        </p>
+      </div>
+      <TicketsTableStaf client:load />
+    </ProtectedRoute>
+  </Config>
+</StafLayout>

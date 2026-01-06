@@ -1,0 +1,14 @@
+---
+import StafLayout from "../../layout/StafLayout.astro";
+import SchedulesTableStaf from "../../components/SchedulesTableStaf.jsx";
+import ProtectedRoute from "../../components/ProtectedRoute.jsx";
+import Config from "../../components/Config.jsx";
+---
+
+<StafLayout active={1}>
+  <Config client:load>
+    <ProtectedRoute client:load requiredRole="staff">
+      <SchedulesTableStaf client:load />
+    </ProtectedRoute>
+  </Config>
+</StafLayout>

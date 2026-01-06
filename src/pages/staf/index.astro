@@ -1,0 +1,14 @@
+---
+import StafLayout from "../../layout/StafLayout.astro";
+import StafDashboard from "../../components/StafDashboard.jsx";
+import ProtectedRoute from "../../components/ProtectedRoute.jsx";
+import Config from "../../components/Config.jsx";
+---
+
+<StafLayout active={0}>
+  <Config client:load>
+    <ProtectedRoute client:load requiredRole="staff">
+      <StafDashboard client:load />
+    </ProtectedRoute>
+  </Config>
+</StafLayout>

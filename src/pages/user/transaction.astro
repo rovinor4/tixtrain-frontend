@@ -1,7 +1,8 @@
 ---
-import UserLayout from "../layout/UserLayout.astro";
+import ProtectedRoute from "../../components/ProtectedRoute";
+import UserLayout from "../../layout/UserLayout.astro";
 ---
 
-<UserLayout active={1}>
-    <p>XX</p>
-</UserLayout>
+<ProtectedRoute requiredRole="passenger" client:load>
+  <UserLayout active={1} />
+</ProtectedRoute>

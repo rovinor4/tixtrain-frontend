@@ -1,5 +1,14 @@
 ---
 let title = "Trains Ticketing"
+import "../styles/global.css"
+
+let Menu = [
+    {name: "Home", icon: "icon-[streamline-color--home-4-flat]", link: "/user/"},
+    {name: "Tiket", icon: "icon-[streamline-color--ticket-1-flat]", link: "/user/transaction"},
+    {name: "Profile", icon: "icon-[streamline-color--user-circle-single-flat]", link: "/user/profile"},
+]
+
+const {active} = Astro.props;
 ---
 
 <html lang="en">
@@ -7,12 +16,30 @@ let title = "Trains Ticketing"
     <meta charset="utf-8"/>
     <link rel="icon" type="image/svg+xml" href="/favicon.svg"/>
     <meta name="viewport" content="width=device-width"/>
-    //
-    <meta name="generator" content={Astro.generator}/>
     <title>Astro</title>
+    <link rel="preconnect" href="https://fonts.googleapis.com">
+    <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+    <link href="https://fonts.googleapis.com/css2?family=Poppins:ital,wght@0,100;0,200;0,300;0,400;0,500;0,600;0,700;0,800;0,900;1,100;1,200;1,300;1,400;1,500;1,600;1,700;1,800;1,900&display=swap"
+          rel="stylesheet">
 </head>
-<body>
-<slot/>
+<body class="bg-slate-100">
+<div class="w-11/12 me-auto my-10 ms-[100px]">
+    <slot/>
+</div>
+
+<div class="fixed mx-auto shadow-lg bg-white left-0 top-1/2 -translate-y-1/2 rounded-e-2xl flex justify-around items-center flex-col gap-6 py-4 w-[70px]">
+    {
+        Menu.map((item, index) => (
+                <a href={item.link}
+                   class={`flex flex-col items-center gap-1 
+                   ${index == active ? "opacity-100" : "opacity-50"}
+                   `}>
+                    <i class={`${item.icon} size-8`}/>
+                    <p class="text-xs text-primary">{item.name}</p>
+                </a>
+        ))
+    }
+</div>
 
 </body>
 </html>
